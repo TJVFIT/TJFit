@@ -1,0 +1,105 @@
+@keyframes swirl {
+  from {
+    transform: rotate(-12deg) scale(1.04);
+  }
+
+  to {
+    transform: rotate(14deg) scale(1.16);
+  }
+}
+
+@keyframes logoBlink {
+  0%,
+  82%,
+  88%,
+  100% {
+    transform: scaleY(0);
+  }
+
+  85% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes logoHeartbeat {
+  0%,
+  58%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  12% {
+    transform: scale(1.13);
+    opacity: 1;
+  }
+
+  24% {
+    transform: scale(0.94);
+    opacity: 0.92;
+  }
+
+  36% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+.backdrop {
+  --tjfit-pointer-x: 50%;
+  --tjfit-pointer-y: 46%;
+  background:
+    radial-gradient(44rem 32rem at var(--tjfit-pointer-x) var(--tjfit-pointer-y), rgba(123, 43, 151, 0.26), transparent 64%),
+    radial-gradient(48rem 34rem at 14% 84%, rgba(255, 255, 255, 0.78), transparent 72%),
+    linear-gradient(135deg, #d6b9e1 0%, #f4e7f7 43%, #d8bde4 100%);
+}
+
+.backdrop::before,
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  border-radius: 45%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.backdrop::before {
+  background: conic-gradient(from 126deg at 50% 50%, rgba(89, 17, 120, 0.34), rgba(249, 237, 251, 0.1), rgba(170, 90, 190, 0.28), rgba(255, 255, 255, 0.5), rgba(89, 17, 120, 0.34));
+  filter: blur(42px);
+  opacity: 0.72;
+  animation: swirl 26s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.backdrop::after {
+  inset: -18%;
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(65, 12, 91, 0.1) 66%, rgba(255, 255, 255, 0.25) 100%);
+  mix-blend-mode: soft-light;
+}
+
+.eyelid,
+.heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.eyelid {
+  animation: logoBlink 5.8s ease-in-out infinite;
+}
+
+.heart {
+  animation: logoHeartbeat 1.28s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop::before,
+  .eyelid,
+  .heart {
+    animation: none;
+  }
+
+  .eyelid {
+    transform: scaleY(0);
+  }
+}
